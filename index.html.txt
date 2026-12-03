@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio 3D Modeling — Pembangunan Jembatan Desa Kapul | Ahmad Maulidi Noor Rahman</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Teknik Sipil & UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- QRCode.js untuk Generate Barcode Dinamis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slateDark: '#0f172a',
+                        steelBlue: '#1e3a8a',
+                        skySteel: '#0284c7',
+                        safetyYellow: '#eab308',
+                        canvasLight: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola Grid Arsitektur / Blueprint Halus */
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        
+        .blueprint-grid-light {
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Gaya Khusus Mode Cetak (Print-Friendly untuk Lampiran CV) */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: #0f172a !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
+        }
+
+        /* Efek Sorotan Dropzone Drag-and-Drop */
+        .dropzone-active {
+            border-color: #0284c7 !important;
+            background-color: rgba(2, 132, 199, 0.08) !important;
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body class="bg-canvasLight text-slate-800 font-sans antialiased selection:bg-safetyYellow selection:text-slate-900">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-slateDark/95 backdrop-blur-md border-b border-slate-800 text-white no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand / Kode Proyek -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-safetyYellow text-slateDark flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bridge text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm sm:text-base tracking-tight block leading-none">JEMBATAN DESA KAPUL</span>
+                        <span class="font-mono text-[11px] text-slate-400 tracking-wider">3D CIVIL PORTFOLIO</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="#ringkasan" class="hover:text-safetyYellow transition-colors">Lingkup Proyek</a>
+                    <a href="#video-3d" class="hover:text-safetyYellow transition-colors flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-safetyYellow"></span>
+                        <span>Video 3D</span>
+                    </a>
+                    <a href="#galeri-3d" class="hover:text-safetyYellow transition-colors">Galeri Model 3D</a>
+                    <a href="#spesifikasi" class="hover:text-safetyYellow transition-colors">Detail Teknis</a>
+                    <a href="#profil-barcode" class="hover:text-safetyYellow transition-colors">Profil & Barcode CV</a>
+                </nav>
+
+                <!-- Tombol Aksi Cepat -->
+                <div class="flex items-center space-x-2">
+                    <a href="#profil-barcode" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-safetyYellow text-slateDark hover:bg-yellow-400 transition-all shadow-sm">
+                        <i class="fa-solid fa-qrcode mr-1.5"></i>
+                        <span>Barcode CV</span>
+                    </a>
+                    <button onclick="window.print()" title="Cetak Halaman Portofolio" class="hidden sm:inline-flex items-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-print"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-slateDark text-white blueprint-grid overflow-hidden border-b-4 border-safetyYellow">
+        <!-- Dekorasi Cahaya Latar -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-skySteel/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-steelBlue/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Kolom Kiri: Informasi Utama Proyek -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-mono text-safetyYellow">
+                        <span class="w-2 h-2 rounded-full bg-safetyYellow animate-pulse"></span>
+                        <span>INFRASTRUKTUR JEMBATAN RANGKA BAJA</span>
+                        <span class="text-slate-500">|</span>
+                        <span class="text-slate-300">KEC. HALONG, KAB. BALANGAN</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Portofolio 3D Modeling Infrastruktur — <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-safetyYellow">Pembangunan Jembatan Desa Kapul</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Visualisasi teknis dan pemodelan 3 dimensi struktur Jembatan Rangka Baja (<em>Steel Truss Bridge</em>) beserta abutment beton bertulang, konstruksi jalan pendekat (oprit), dan integrasi kontur aliran sungai di Desa Kapul, Kabupaten Balangan.
+                    </p>
+
+                    <!-- Metadata Proyek Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+                            <p class="text-xs font-mono text-slate-400 uppercase tracking-wider">Peran & Konsultan Perencana</p>
+                            <p class="font-semibold text-white mt-1 flex items-center">
+                                <i class="fa-solid fa-compass-drafting text-safetyYellow mr-2"></i>
+                                3D Modeler Civil
+                            </p>
+                            <p class="text-xs text-slate-400 mt-0.5">CV. Adihanman Tata Rancang</p>
+                        </div>
+
+                        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+                            <p class="text-xs font-mono text-slate-400 uppercase tracking-wider">Lokasi Pekerjaan</p>
+                            <p class="font-semibold text-white mt-1 flex items-center">
+                                <i class="fa-solid fa-location-dot text-sky-400 mr-2"></i>
+                                Desa Kapul, Kec. Halong
+                            </p>
+                            <p class="text-xs text-slate-400 mt-0.5">Kabupaten Balangan, Kalimantan Selatan</p>
+                        </div>
+                    </div>
+
+                    <!-- Identitas Engineer & Tombol -->
+                    <div class="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-skySteel to-steelBlue flex items-center justify-center text-white font-bold text-base border border-sky-400/30">
+                                AM
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Ahmad Maulidi Noor Rahman</p>
+                                <p class="text-xs text-slate-400">D3 Teknik Sipil — Politeknik Negeri Banjarmasin</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 no-print">
+                            <a href="#video-3d" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-all flex items-center">
+                                <i class="fa-solid fa-play text-safetyYellow mr-2"></i>
+                                Video 3D
+                            </a>
+                            <a href="#galeri-3d" class="px-5 py-2.5 rounded-xl bg-skySteel hover:bg-sky-500 text-white font-semibold text-sm transition-all shadow-lg shadow-skySteel/25 flex items-center">
+                                <i class="fa-solid fa-camera-retro mr-2"></i>
+                                Kelola & Lihat Foto 3D
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Preview Utama 3D Render -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900 p-2.5 rounded-2xl border border-slate-700/80 shadow-2xl">
+                        <div class="relative rounded-xl overflow-hidden group cursor-pointer" onclick="openLightbox(1)">
+                            <img id="hero-preview-img"
+                                 src="Screenshot 2026-12-03 105540.jpg" 
+                                 alt="Perspektif Struktur Rangka Baja Jembatan Desa Kapul" 
+                                 onerror="this.src='https://placehold.co/800x500/1e293b/eab308?text=Perspektif+3D+Jembatan+Desa+Kapul'"
+                                 class="w-full h-64 sm:h-72 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slateDark/90 via-transparent to-transparent flex items-end p-4">
+                                <div class="w-full flex items-center justify-between">
+                                    <div>
+                                        <span id="hero-preview-badge" class="px-2 py-0.5 rounded bg-safetyYellow text-slateDark font-mono text-[10px] font-bold">VIEW 02 // PERSPECTIVE</span>
+                                        <p id="hero-preview-title" class="text-white text-sm font-semibold mt-1">Struktur Rangka Baja & Abutment</p>
+                                    </div>
+                                    <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-safetyYellow group-hover:text-slateDark transition-colors">
+                                        <i class="fa-solid fa-expand text-sm"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Status Bar ala CAD/SketchUp -->
+                        <div class="flex items-center justify-between px-3 py-2 mt-1.5 text-[11px] font-mono text-slate-400 bg-slate-950/60 rounded-lg">
+                            <span><i class="fa-solid fa-layer-group text-sky-400 mr-1.5"></i>SKP / CAD 3D MODEL</span>
+                            <span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>VERIFIED GEOMETRY</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== GALERI INTERAKTIF 3D MODEL & PANEL KELOLA FOTO ==================== -->
+    <section id="galeri-3d" class="py-14 sm:py-20 blueprint-grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-skySteel">03 // 3D VISUALIZATION GALLERY & PHOTO MANAGER</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slateDark mt-1">Dokumentasi & Kelola Foto Model 3D Jembatan</h2>
+                    <p class="text-slate-600 text-sm mt-1">Unggah banyak foto sekaligus, ganti foto per sudut pandang, tambah slot baru, atau klik foto untuk inspeksi detail.</p>
+                </div>
+
+                <!-- Filter Tab Sudut Pandang -->
+                <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm no-print" id="gallery-filters">
+                    <button onclick="filterGallery('all')" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-slateDark text-white transition-all cursor-pointer">
+                        Semua Sudut (<span id="count-all">5</span>)
+                    </button>
+                    <button onclick="filterGallery('kawasan')" data-filter="kawasan" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+                        Kawasan & Udara
+                    </button>
+                    <button onclick="filterGallery('struktur')" data-filter="struktur" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+                        Detail Struktur
+                    </button>
+                    <button onclick="filterGallery('tampak')" data-filter="tampak" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+                        Tampak Portal & Samping
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL KELOLA & UNGGAH FOTO MODEL 3D -->
+            <div class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-5 sm:p-6 mb-8 no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-skySteel/10 text-skySteel flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-images text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-base sm:text-lg font-bold text-slateDark">Kelola & Unggah Foto Model 3D</h3>
+                                <span id="storage-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                                    <i class="fa-solid fa-hard-drive mr-1.5 text-skySteel"></i>
+                                    <span id="storage-status-text">Mode Bawaan • Tersimpan Otomatis di Browser</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Mendukung JPG, PNG, dan WebP. Foto berukuran besar akan otomatis dioptimalkan agar penyimpanan browser tetap aman dan cepat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Cepat Galeri -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="bulk-photo-input" class="px-4 py-2.5 rounded-xl bg-skySteel hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer inline-flex items-center">
+                            <i class="fa-solid fa-cloud-arrow-up mr-2"></i>
+                            Pilih Foto dari Perangkat
+                        </label>
+                        <input type="file" id="bulk-photo-input" accept="image/jpeg,image/png,image/webp,image/jpg" multiple class="hidden" onchange="handleBulkPhotoUpload(event)">
+
+                        <button type="button" onclick="openAddPhotoModal()" class="px-4 py-2.5 rounded-xl bg-safetyYellow hover:bg-yellow-400 text-slateDark text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer inline-flex items-center">
+                            <i class="fa-solid fa-plus mr-2"></i>
+                            Tambah Kartu Foto Baru
+                        </button>
+
+                        <button type="button" onclick="resetGalleryToDefault()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 hover:border-red-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer inline-flex items-center" title="Kembalikan semua foto ke pengaturan awal">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i>
+                            Reset Bawaan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dropzone Drag-and-Drop Multi-Foto + Selektor Ganti Cepat per Sudut Pandang -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-4">
+                    <!-- Dropzone (7 Kolom) -->
+                    <div id="photo-dropzone"
+                         ondragover="handleDropzoneDragOver(event)"
+                         ondragleave="handleDropzoneDragLeave(event)"
+                         ondrop="handleDropzoneDrop(event)"
+                         onclick="document.getElementById('bulk-photo-input').click()"
+                         class="lg:col-span-7 border-2 border-dashed border-slate-300 hover:border-skySteel rounded-xl p-4 sm:p-5 bg-slate-50/80 hover:bg-sky-50/40 transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                        <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-skySteel flex items-center justify-center shadow-sm shrink-0">
+                                <i class="fa-solid fa-file-import text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slateDark">Tarik & Lepas (Drag & Drop) Foto Model 3D ke Sini</p>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    Bisa memilih banyak file sekaligus untuk mengisi sudut pandang yang ada atau membuat kartu baru.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-mono font-semibold text-slate-600 shrink-0">
+                            MULTI-UPLOAD
+                        </span>
+                    </div>
+
+                    <!-- Ganti Cepat Foto per Slot/Sudut Pandang (5 Kolom) -->
+                    <div class="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <label for="quick-replace-slot" class="block text-xs font-bold text-slateDark mb-1.5">
+                                <i class="fa-solid fa-arrows-rotate text-amber-500 mr-1.5"></i>
+                                Ganti Cepat Foto pada Sudut Pandang Tertentu
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="quick-replace-slot" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-skySteel">
+                                    <!-- Diisi otomatis via JS -->
+                                </select>
+                                <button type="button" onclick="triggerSingleSlotReplaceFromDropdown()" class="px-3.5 py-2 rounded-lg bg-slateDark hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer inline-flex items-center justify-center">
+                                    <i class="fa-solid fa-camera mr-1.5 text-safetyYellow"></i>
+                                    Pilih File
+                                </button>
+                                <input type="file" id="single-slot-file-input" accept="image/jpeg,image/png,image/webp,image/jpg" class="hidden" onchange="handleSingleSlotFileSelected(event)">
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">
+                            Atau klik tombol <strong class="text-slate-700">Ganti Foto</strong> / <strong class="text-slate-700">Edit Info</strong> langsung pada kartu foto di bawah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Galeri Foto Model 3D (Dirender Dinamis agar Sinkron dengan Upload, Edit, Filter & Lightbox) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- Kartu foto akan dirender oleh fungsi renderGallery() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIDEO PRESENTASI & WALKTHROUGH 3D ==================== -->
+    <section id="video-3d" class="py-14 sm:py-20 bg-slateDark text-white blueprint-grid border-b-4 border-safetyYellow relative overflow-hidden">
+        <!-- Dekorasi Cahaya -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-skySteel/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Section Video -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-mono text-safetyYellow mb-2">
+                        <i class="fa-solid fa-film"></i>
+                        <span>02 // 3D ANIMATION & WALKTHROUGH SHOWCASE</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Animasi Walkthrough & Presentasi Model 3D</h2>
+                    <p class="text-slate-400 text-sm mt-1 max-w-2xl">
+                        Ruang khusus untuk menampilkan animasi lintasan kamera (<em>camera path</em>) melewati bentang Jembatan Rangka Baja Desa Kapul, tinjauan elevasi oprit, dan simulasi kawasan.
+                    </p>
+                </div>
+
+                <!-- Tombol Reset ke Placeholder jika sedang memutar video uji coba -->
+                <div class="flex items-center gap-2 no-print">
+                    <button id="reset-video-btn" onclick="resetVideoPlaceholder()" class="hidden px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 transition-colors items-center cursor-pointer">
+                        <i class="fa-solid fa-rotate-left text-safetyYellow mr-1.5"></i>
+                        Kembali ke Slot Placeholder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kontainer Utama Video (12 Kolom: 8 Kolom Player Utama + 4 Kolom Daftar Segmen & Kontrol) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Kolom Kiri (8 Kolom): Bingkai Video 16:9 -->
+                <div class="lg:col-span-8 bg-slate-900/95 p-3 rounded-2xl border border-slate-700/90 shadow-2xl">
+                    <!-- Wrapper Rasio 16:9 -->
+                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800" id="video-stage">
+                        
+                        <!-- 1. TAMPILAN PLACEHOLDER INTERAKTIF (Default sebelum video diisi) -->
+                        <div id="video-placeholder-view" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900">
+                            <!-- Latar Belakang Samar dari Gambar 3D -->
+                            <img src="Screenshot 2026-12-03 105645.jpg" 
+                                 alt="Preview Latar Video 3D" 
+                                 onerror="this.style.display='none'"
+                                 class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none">
+                            
+                            <!-- Overlay Grid Teknis -->
+                            <div class="absolute inset-0 blueprint-grid opacity-60 pointer-events-none"></div>
+
+                            <!-- Konten Placeholder di Tengah -->
+                            <div class="relative z-10 max-w-lg mx-auto flex flex-col items-center">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-safetyYellow/15 border-2 border-safetyYellow flex items-center justify-center mb-4 shadow-lg shadow-safetyYellow/10">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-safetyYellow text-slateDark flex items-center justify-center pl-1 shadow-md">
+                                        <i class="fa-solid fa-play text-xl sm:text-2xl"></i>
+                                    </div>
+                                </div>
+
+                                <span id="active-video-tag" class="px-2.5 py-0.5 rounded bg-skySteel/20 border border-sky-500/30 text-sky-300 font-mono text-[11px] font-semibold mb-2">
+                                    SLOT VIDEO 01 // READY FOR EMBED
+                                </span>
+                                <h3 id="active-video-title" class="text-lg sm:text-xl font-bold text-white">
+                                    Animasi Walkthrough Utama — Jembatan Rangka Baja Desa Kapul
+                                </h3>
+                                <p id="active-video-desc" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                    Space ini telah disiapkan untuk video animasi 3D Anda (Rasio 16:9 Full HD). Anda dapat langsung menguji coba pemutaran video lokal (MP4/WebM) atau menempelkan tautan YouTube / Google Drive di bawah.
+                                </p>
+
+                                <!-- Tombol Aksi Uji Coba Cepat -->
+                                <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 no-print">
+                                    <label for="local-video-upload" class="px-4 py-2 rounded-xl bg-safetyYellow hover:bg-yellow-400 text-slateDark font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer inline-flex items-center">
+                                        <i class="fa-solid fa-upload mr-2"></i>
+                                        Pratinjau File Video (MP4/WebM)
+                                    </label>
+                                    <input type="file" id="local-video-upload" accept="video/mp4,video/webm,video/ogg" class="hidden" onchange="handleLocalVideoUpload(event)">
+
+                                    <button type="button" onclick="toggleEmbedInputBox()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-xs sm:text-sm transition-all cursor-pointer inline-flex items-center">
+                                        <i class="fa-brands fa-youtube text-red-400 mr-2"></i>
+                                        Tempel Link YouTube / Drive
+                                    </button>
+                                </div>
+
+                                <!-- Box Input Link Embed (Tersembunyi secara default) -->
+                                <div id="embed-input-box" class="hidden w-full mt-4 p-3 rounded-xl bg-slate-900/95 border border-slate-700 text-left no-print">
+                                    <label class="block text-[11px] font-mono text-slate-400 mb-1.5">
+                                        Masukkan URL Video YouTube atau Google Drive (Preview Link):
+                                    </label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="video-embed-url" 
+                                               placeholder="Contoh: https://www.youtube.com/watch?v=... atau link Drive" 
+                                               class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-safetyYellow">
+                                        <button type="button" onclick="loadEmbedVideo()" class="px-3.5 py-1.5 rounded-lg bg-skySteel hover:bg-sky-500 text-white text-xs font-semibold shrink-0 cursor-pointer">
+                                            Putar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. PEMUTAR VIDEO LOKAL HTML5 (Aktif saat file MP4/WebM dipilih) -->
+                        <video id="html5-video-player" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
+
+                        <!-- 3. PEMUTAR IFRAME EMBED (Aktif saat URL YouTube / Google Drive dimasukkan) -->
+                        <iframe id="iframe-video-player" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+
+                    <!-- Status Bar Bawah Video -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 mt-2 bg-slate-950/70 rounded-xl text-[11px] font-mono text-slate-400">
+                        <div class="flex items-center space-x-3">
+                            <span><i class="fa-solid fa-display text-safetyYellow mr-1.5"></i>ASPECT RATIO 16:9</span>
+                            <span class="hidden sm:inline text-slate-600">|</span>
+                            <span class="hidden sm:inline"><i class="fa-solid fa-film text-sky-400 mr-1.5"></i>SUPPORT MP4 / YOUTUBE / G-DRIVE</span>
+                        </div>
+                        <span id="video-status-indicator" class="text-amber-400">
+                            <i class="fa-solid fa-clock mr-1"></i>MENUNGGU FILE VIDEO
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (4 Kolom): Daftar Segmen Video & Panduan Penyematan Permanen -->
+                <div class="lg:col-span-4 space-y-4">
+                    <!-- Pilihan Slot Segmen Video -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+                        <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-safetyYellow mb-3">
+                            Daftar Segmen Video Proyek (3 Slot)
+                        </h4>
+                        <div class="space-y-2.5" id="video-playlist">
+                            <!-- Segmen 1 -->
+                            <button type="button" onclick="selectVideoSlot(0)" class="video-slot-btn w-full text-left p-3 rounded-xl bg-slate-800 border border-safetyYellow/70 transition-all flex items-start space-x-3 cursor-pointer">
+                                <div class="w-8 h-8 rounded-lg bg-safetyYellow text-slateDark font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    01
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-white">Walkthrough Utama Rangka Baja</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Lintasan kamera melintasi dek jembatan & rangka Warren Truss.</p>
+                                </div>
+                            </button>
+
+                            <!-- Segmen 2 -->
+                            <button type="button" onclick="selectVideoSlot(1)" class="video-slot-btn w-full text-left p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 transition-all flex items-start space-x-3 cursor-pointer">
+                                <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    02
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-slate-200">Tinjauan Struktur Abutment & Oprit</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Detail pertemuan oprit, parapet beton & box culvert saluran.</p>
+                                </div>
+                            </button>
+
+                            <!-- Segmen 3 -->
+                            <button type="button" onclick="selectVideoSlot(2)" class="video-slot-btn w-full text-left p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 transition-all flex items-start space-x-3 cursor-pointer">
+                                <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    03
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-slate-200">Orbit Udara Kawasan & Aliran Sungai</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Visualisasi keseluruhan trase jalan & kontur sungai Desa Kapul.</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Teknis Pemasangan Permanen -->
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-xs text-slate-300 space-y-2.5">
+                        <div class="flex items-center space-x-2 text-sky-400 font-semibold">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Cara Memasang Video Secara Permanen</span>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed">
+                            Nantinya saat file video animasi 3D Anda sudah siap, cukup simpan file video (misal <code class="text-safetyYellow bg-slate-950 px-1.5 py-0.5 rounded">animasi-jembatan.mp4</code>) di folder yang sama dengan file HTML ini, atau unggah ke YouTube/Google Drive dan masukkan tautannya pada variabel <code class="text-sky-300 bg-slate-950 px-1.5 py-0.5 rounded">videoSlots</code> di bagian bawah kode.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERI INTERAKTIF 3D MODEL ==================== -->
+    <section id="galeri-3d" class="py-14 sm:py-20 blueprint-grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-skySteel">03 // 3D VISUALIZATION GALLERY</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slateDark mt-1">Dokumentasi Visual Model 3D Jembatan</h2>
+                    <p class="text-slate-600 text-sm mt-1">Klik pada gambar mana pun untuk membuka mode inspeksi layar penuh (Lightbox Zoom).</p>
+                </div>
+
+                <!-- Filter Tab Sudut Pandang -->
+                <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm no-print" id="gallery-filters">
+                    <button onclick="filterGallery('all')" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-slateDark text-white transition-all">
+                        Semua Sudut (5)
+                    </button>
+                    <button onclick="filterGallery('kawasan')" data-filter="kawasan" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                        Kawasan & Udara
+                    </button>
+                    <button onclick="filterGallery('struktur')" data-filter="struktur" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                        Detail Struktur
+                    </button>
+                    <button onclick="filterGallery('tampak')" data-filter="tampak" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                        Tampak Portal & Samping
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Galeri 5 Gambar -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                
+                <!-- Item 1: Tampilan Isometrik Kawasan & Alinyemen Jalan (Span 2 kolom di layar besar) -->
+                <div class="gallery-card lg:col-span-2 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col print-break-inside" data-category="kawasan">
+                    <div class="relative overflow-hidden bg-slate-900 cursor-pointer h-64 sm:h-80" onclick="openLightbox(0)">
+                        <img src="Screenshot 2026-11-04 204238.jpg" 
+                             alt="Tampilan Isometrik Kawasan & Alinyemen Jalan" 
+                             onerror="this.src='https://placehold.co/900x500/0f172a/ffffff?text=01.+Tampilan+Isometrik+Kawasan'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slateDark/90 backdrop-blur-sm text-safetyYellow font-mono text-xs font-bold border border-slate-700">
+                                01 / ISOMETRIC SITE
+                            </span>
+                        </div>
+                        <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 text-slateDark text-xs font-semibold shadow-md opacity-95 group-hover:bg-safetyYellow transition-colors flex items-center">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i> Perbesar Detail
+                        </button>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slateDark group-hover:text-skySteel transition-colors">
+                                Tampilan Isometrik Kawasan & Alinyemen Jalan
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Memperlihatkan keseluruhan trase jalan desa, tikungan aliran sungai, posisi bentang utama jembatan, serta integrasi struktur oprit dan <em>box culvert</em> saluran melintang.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span><i class="fa-solid fa-draw-polygon text-skySteel mr-1.5"></i>Site Plan & Alignment</span>
+                            <span>SketchUp 3D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Perspektif Struktur Rangka Baja & Abutment -->
+                <div class="gallery-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col print-break-inside" data-category="struktur">
+                    <div class="relative overflow-hidden bg-slate-900 cursor-pointer h-64 sm:h-80" onclick="openLightbox(1)">
+                        <img src="Screenshot 2026-12-03 105540.jpg" 
+                             alt="Perspektif Struktur Rangka Baja & Abutment" 
+                             onerror="this.src='https://placehold.co/600x500/0f172a/ffffff?text=02.+Perspektif+Struktur+Rangka+Baja'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-md bg-slateDark/90 backdrop-blur-sm text-safetyYellow font-mono text-xs font-bold border border-slate-700">
+                                02 / TRUSS & ABUTMENT
+                            </span>
+                        </div>
+                        <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 text-slateDark text-xs font-semibold shadow-md opacity-95 group-hover:bg-safetyYellow transition-colors flex items-center">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i> Perbesar
+                        </button>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slateDark group-hover:text-skySteel transition-colors">
+                                Perspektif Struktur Rangka Baja & Abutment
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Detail sambungan pelat buhul rangka baja, konstruksi abutment beton, pengaman ujung jembatan berwarna kuning, serta permukaan dek jalan.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span><i class="fa-solid fa-cubes text-amber-500 mr-1.5"></i>Structural Detail</span>
+                            <span>SketchUp 3D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Tampak Depan / Portal Jembatan (Elevation Entry) -->
+                <div class="gallery-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col print-break-inside" data-category="tampak">
+                    <div class="relative overflow-hidden bg-slate-900 cursor-pointer h-64" onclick="openLightbox(2)">
+                        <img src="Screenshot 2026-12-03 105622.jpg" 
+                             alt="Tampak Depan / Portal Jembatan (Elevation Entry)" 
+                             onerror="this.src='https://placehold.co/600x450/0f172a/ffffff?text=03.+Tampak+Depan+Portal+Jembatan'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-md bg-slateDark/90 backdrop-blur-sm text-safetyYellow font-mono text-xs font-bold border border-slate-700">
+                                03 / FRONT PORTAL
+                            </span>
+                        </div>
+                        <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 text-slateDark text-xs font-semibold shadow-md opacity-95 group-hover:bg-safetyYellow transition-colors flex items-center">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i> Perbesar
+                        </button>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slateDark group-hover:text-skySteel transition-colors">
+                                Tampak Depan / Portal Jembatan (Elevation Entry)
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Memperlihatkan profil jalan pendekat (oprit), parapet beton pengaman sisi jalan, ruang bebas vertikal (<em>clearance</em>) portal rangka baja, dan ikatan angin atas.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span><i class="fa-solid fa-arrows-up-down text-skySteel mr-1.5"></i>Vertical Clearance</span>
+                            <span>SketchUp 3D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Perspektif Udara Bentang Utama & Sungai -->
+                <div class="gallery-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col print-break-inside" data-category="kawasan struktur">
+                    <div class="relative overflow-hidden bg-slate-900 cursor-pointer h-64" onclick="openLightbox(3)">
+                        <img src="Screenshot 2026-12-03 105645.jpg" 
+                             alt="Perspektif Udara Bentang Utama & Sungai" 
+                             onerror="this.src='https://placehold.co/600x450/0f172a/ffffff?text=04.+Perspektif+Udara+Bentang+Utama'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-md bg-slateDark/90 backdrop-blur-sm text-safetyYellow font-mono text-xs font-bold border border-slate-700">
+                                04 / AERIAL SPAN
+                            </span>
+                        </div>
+                        <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 text-slateDark text-xs font-semibold shadow-md opacity-95 group-hover:bg-safetyYellow transition-colors flex items-center">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i> Perbesar
+                        </button>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slateDark group-hover:text-skySteel transition-colors">
+                                Perspektif Udara Bentang Utama & Sungai
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Sudut pandang atas yang menampilkan keseluruhan bentang jembatan melintasi aliran sungai, sistem <em>top lateral bracing</em>, dan transisi oprit menuju tikungan jalan.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span><i class="fa-solid fa-water text-sky-500 mr-1.5"></i>Main Span & River</span>
+                            <span>SketchUp 3D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Tampak Samping (Side Elevation) -->
+                <div class="gallery-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col print-break-inside" data-category="tampak struktur">
+                    <div class="relative overflow-hidden bg-slate-900 cursor-pointer h-64" onclick="openLightbox(4)">
+                        <img src="Screenshot 2026-12-03 105744.jpg" 
+                             alt="Tampak Samping (Side Elevation)" 
+                             onerror="this.src='https://placehold.co/600x450/0f172a/ffffff?text=05.+Tampak+Samping+Jembatan'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-md bg-slateDark/90 backdrop-blur-sm text-safetyYellow font-mono text-xs font-bold border border-slate-700">
+                                05 / SIDE ELEVATION
+                            </span>
+                        </div>
+                        <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 text-slateDark text-xs font-semibold shadow-md opacity-95 group-hover:bg-safetyYellow transition-colors flex items-center">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i> Perbesar
+                        </button>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slateDark group-hover:text-skySteel transition-colors">
+                                Tampak Samping (Side Elevation)
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Memperlihatkan geometri rangka batang baja (<em>truss</em>) secara ortografis, posisi kedua abutment di tepi tebing sungai, serta elevasi dek terhadap muka air.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span><i class="fa-solid fa-ruler-horizontal text-emerald-600 mr-1.5"></i>Orthographic Elevation</span>
+                            <span>SketchUp 3D</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROFIL ENGINEER & QR CODE BARCODE CV ==================== -->
+    <section id="profil-barcode" class="py-14 sm:py-20 bg-slateDark text-white blueprint-grid border-t-4 border-skySteel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-semibold uppercase tracking-widest text-safetyYellow">04 // ENGINEER PROFILE & CV QR CODE</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Profil Penyusun & Barcode Lampiran CV</h2>
+                <p class="text-slate-400 text-sm mt-1">Gunakan QR Code di bawah ini untuk ditempelkan langsung pada CV atau dokumen portofolio cetak Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Kartu Profil Engineer (7 Kolom) -->
+                <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl print-break-inside">
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-safetyYellow to-amber-500 text-slateDark flex items-center justify-center font-extrabold text-2xl shadow-lg shrink-0">
+                                    AM
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded bg-skySteel/20 text-sky-400 font-mono text-xs font-semibold mb-1">
+                                        3D MODELER CIVIL
+                                    </span>
+                                    <h3 class="text-xl sm:text-2xl font-bold text-white">Ahmad Maulidi Noor Rahman</h3>
+                                    <p class="text-sm text-slate-400">Diploma III Teknik Sipil — Politeknik Negeri Banjarmasin</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kutipan -->
+                        <blockquote class="my-6 pl-4 border-l-4 border-safetyYellow italic text-slate-300 text-sm sm:text-base">
+                            "Self-reliance is the foundation, serenity is the key."
+                        </blockquote>
+
+                        <!-- Detail Peran pada Proyek -->
+    <!-- ==================== MODAL TAMBAH / EDIT FOTO MODEL 3D ==================== -->
+    <div id="photo-editor-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+        <div class="bg-white text-slateDark rounded-2xl border border-slate-200 max-w-xl w-full shadow-2xl overflow-hidden">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 bg-slateDark text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-safetyYellow text-slateDark flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-camera-retro text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 id="photo-modal-title" class="text-base font-bold">Tambah Foto Model 3D Baru</h3>
+                        <p class="text-[11px] font-mono text-slate-400">JEMBATAN DESA KAPUL • 3D GALLERY EDITOR</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePhotoEditorModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body Form Modal -->
+            <form id="photo-editor-form" onsubmit="savePhotoEditorForm(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="edit-photo-index" value="-1">
+                <input type="hidden" id="edit-photo-dataurl" value="">
+
+                <!-- Pratinjau & Pilih File Gambar -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                        File Foto Model 3D <span id="modal-file-required-note" class="text-skySteel font-normal">(Wajib untuk foto baru)</span>
+                    </label>
+                    <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-full sm:w-36 h-24 rounded-lg overflow-hidden bg-slate-900 border border-slate-300 flex items-center justify-center shrink-0">
+                            <img id="modal-photo-preview" src="https://placehold.co/320x200/0f172a/eab308?text=Preview+3D" alt="Pratinjau Foto" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 w-full text-center sm:text-left">
+                            <label for="modal-photo-file" class="px-3.5 py-2 rounded-lg bg-skySteel hover:bg-sky-600 text-white text-xs font-semibold transition-colors cursor-pointer inline-flex items-center">
+                                <i class="fa-solid fa-folder-open mr-2"></i>
+                                Pilih / Ganti File Foto
+                            </label>
+                            <input type="file" id="modal-photo-file" accept="image/jpeg,image/png,image/webp,image/jpg" class="hidden" onchange="handleModalFileChange(event)">
+                            <p id="modal-selected-filename" class="text-[11px] font-mono text-slate-500 mt-1.5 truncate">
+                                Belum ada file baru dipilih
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul Foto / Sudut Pandang -->
+                <div>
+                    <label for="modal-photo-title" class="block text-xs font-bold text-slate-700 mb-1">
+                        Judul Foto / Sudut Pandang
+                    </label>
+                    <input type="text" id="modal-photo-title" required
+                           placeholder="Contoh: Detail Sambungan Pelat Buhul Rangka Baja"
+                           class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slateDark focus:outline-none focus:border-skySteel focus:bg-white">
+                </div>
+
+                <!-- Kategori & Kode Badge -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="modal-photo-category" class="block text-xs font-bold text-slate-700 mb-1">
+                            Kategori Filter Galeri
+                        </label>
+                        <select id="modal-photo-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slateDark focus:outline-none focus:border-skySteel focus:bg-white">
+                            <option value="struktur">Detail Struktur</option>
+                            <option value="kawasan">Kawasan & Udara</option>
+                            <option value="tampak">Tampak Portal & Samping</option>
+                            <option value="kawasan struktur">Kawasan & Detail Struktur</option>
+                            <option value="tampak struktur">Tampak & Detail Struktur</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="modal-photo-badge" class="block text-xs font-bold text-slate-700 mb-1">
+                            Label Kode Sudut (Badge)
+                        </label>
+                        <input type="text" id="modal-photo-badge"
+                               placeholder="Contoh: 06 / TRUSS JOINT"
+                               class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono text-slateDark focus:outline-none focus:border-skySteel focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Keterangan Singkat -->
+                <div>
+                    <label for="modal-photo-desc" class="block text-xs font-bold text-slate-700 mb-1">
+                        Keterangan Teknis Singkat
+                    </label>
+                    <textarea id="modal-photo-desc" rows="3"
+                              placeholder="Jelaskan bagian model 3D yang ditampilkan (misal: rangka baja, abutment, oprit, atau aliran sungai)..."
+                              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slateDark focus:outline-none focus:border-skySteel focus:bg-white"></textarea>
+                </div>
+
+                <!-- Tombol Simpan / Batal -->
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closePhotoEditorModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-slateDark hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors shadow-sm cursor-pointer inline-flex items-center">
+                        <i class="fa-solid fa-check text-safetyYellow mr-2"></i>
+                        Simpan ke Galeri
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL (INSPEKSI DETAIL GAMBAR 3D) ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 no-print" role="dialog" aria-modal="true">
+        <!-- Header Lightbox -->
+        <div class="flex items-center justify-between text-white max-w-6xl w-full mx-auto">
+            <div>
+                <span id="lightbox-badge" class="px-2.5 py-0.5 rounded bg-safetyYellow text-slateDark font-mono text-xs font-bold">01 / 05</span>
+                <h3 id="lightbox-title" class="text-base sm:text-xl font-bold mt-1">Judul Gambar 3D</h3>
+            </div>
+            <button onclick="closeLightbox()" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Modal">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Kontainer Gambar Utama -->
+        <div class="relative flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto overflow-hidden">
+            <!-- Tombol Sebelumnya -->
+            <button onclick="changeLightboxSlide(-1)" class="absolute left-2 sm:left-4 z-10 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-safetyYellow text-white hover:text-slateDark border border-slate-700 flex items-center justify-center transition-all cursor-pointer">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <img id="lightbox-img" src="" alt="Preview 3D Model" class="max-h-[70vh] max-w-full object-contain rounded-xl border border-slate-800 shadow-2xl transition-all duration-300">
+
+            <!-- Tombol Berikutnya -->
+            <button onclick="changeLightboxSlide(1)" class="absolute right-2 sm:right-4 z-10 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-safetyYellow text-white hover:text-slateDark border border-slate-700 flex items-center justify-center transition-all cursor-pointer">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Footer Keterangan Lightbox -->
+        <div class="max-w-4xl w-full mx-auto text-center bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+            <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION (PENGGANTI ALERT) ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slateDark text-white border border-safetyYellow px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-safetyYellow text-lg"></i>
+            <span id="toast-message" class="text-xs sm:text-sm font-medium">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIVITAS ==================== -->
+    <script>
+        const GALLERY_STORAGE_KEY = 'kapul_bridge_3d_gallery_v1';
+        let targetSingleSlotIndex = 0;
+        let activeFilterCategory = 'all';
+
+        // Konfigurasi Slot Video Proyek (Nantinya Anda cukup mengisi properti 'videoUrl' di bawah ini)
+        const videoSlots = [
+            {
+                tag: 'SLOT VIDEO 01 // MAIN WALKTHROUGH',
+                title: 'Animasi Walkthrough Utama — Jembatan Rangka Baja Desa Kapul',
+                desc: 'Space ini telah disiapkan untuk video animasi 3D lintasan kamera melintasi dek jembatan dan struktur rangka baja Warren Truss. Unggah file MP4/WebM atau tempel link YouTube/Google Drive untuk uji coba.',
+                videoUrl: ''
+            },
+            {
+                tag: 'SLOT VIDEO 02 // SUBSTRUCTURE & OPRIT',
+                title: 'Tinjauan Struktur Bawah, Abutment & Jalan Pendekat (Oprit)',
+                desc: 'Menampilkan transisi elevasi jalan pendekat (oprit), detail dinding penahan tanah, struktur box culvert melintang, serta dudukan abutment beton bertulang.',
+                videoUrl: ''
+            },
+            {
+                tag: 'SLOT VIDEO 03 // AERIAL & HYDROLOGY VIEW',
+                title: 'Orbit Udara Kawasan, Alinyemen Jalan & Aliran Sungai',
+                desc: 'Tampilan menyeluruh dari sudut pandang udara (drone view) yang memperlihatkan integrasi jembatan dengan jaringan jalan desa dan kontur tikungan sungai Desa Kapul.',
+                videoUrl: ''
+            }
+        ];
+
+        let activeVideoSlotIndex = 0;
+
+        // Data Bawaan 5 Gambar Model 3D Jembatan Desa Kapul
+        const defaultGalleryItems = [
+            {
+                src: 'Screenshot 2026-11-04 204238.jpg',
+                badge: '01 / ISOMETRIC SITE PLAN',
+                category: 'kawasan',
+                featuredSpan: true,
+                metaLabel: 'Site Plan & Alignment',
+                metaIcon: 'fa-draw-polygon text-skySteel',
+                title: 'Tampilan Isometrik Kawasan & Alinyemen Jalan',
+                desc: 'Memperlihatkan keseluruhan trase jalan desa, tikungan aliran sungai, posisi bentang utama jembatan, serta integrasi struktur oprit dan box culvert saluran melintang.'
+            },
+            {
+                src: 'Screenshot 2026-12-03 105540.jpg',
+                badge: '02 / STRUCTURAL PERSPECTIVE',
+                category: 'struktur',
+                featuredSpan: false,
+                metaLabel: 'Structural Detail',
+                metaIcon: 'fa-cubes text-amber-500',
+                title: 'Perspektif Struktur Rangka Baja & Abutment',
+                desc: 'Detail sambungan pelat buhul rangka baja (Steel Truss), konstruksi abutment beton bertulang, pengaman ujung jembatan berwarna kuning, serta permukaan dek jalan beraspal.'
+            },
+            {
+                src: 'Screenshot 2026-12-03 105622.jpg',
+                badge: '03 / FRONT PORTAL ELEVATION',
+                category: 'tampak',
+                featuredSpan: false,
+                metaLabel: 'Vertical Clearance',
+                metaIcon: 'fa-arrows-up-down text-skySteel',
+                title: 'Tampak Depan / Portal Jembatan (Elevation Entry)',
+                desc: 'Memperlihatkan profil jalan pendekat (oprit), parapet beton pengaman sisi jalan, ruang bebas vertikal (vertical clearance) portal rangka baja, dan sistem ikatan angin atas.'
+            },
+            {
+                src: 'Screenshot 2026-12-03 105645.jpg',
+                badge: '04 / AERIAL SPAN & RIVER',
+                category: 'kawasan struktur',
+                featuredSpan: false,
+                metaLabel: 'Main Span & River',
+                metaIcon: 'fa-water text-sky-500',
+                title: 'Perspektif Udara Bentang Utama & Sungai',
+                desc: 'Sudut pandang atas yang menampilkan keseluruhan bentang jembatan melintasi aliran sungai Desa Kapul, sistem bracing atas, dan transisi oprit menuju tikungan jalan.'
+            },
+            {
+                src: 'Screenshot 2026-12-03 105744.jpg',
+                badge: '05 / ORTHOGRAPHIC SIDE ELEVATION',
+                category: 'tampak struktur',
+                featuredSpan: false,
+                metaLabel: 'Orthographic Elevation',
+                metaIcon: 'fa-ruler-horizontal text-emerald-600',
+                title: 'Tampak Samping (Side Elevation)',
+                desc: 'Memperlihatkan geometri rangka batang baja (truss) secara ortografis, posisi kedua abutment di tepi tebing sungai, serta elevasi dek jembatan terhadap muka air sungai.'
+            }
+        ];
+
+        let galleryItems = [];
+        let currentSlide = 0;
+        let qrCodeInstance = null;
+
+        // Inisialisasi saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadGalleryState();
+            renderGallery();
+            syncQuickReplaceDropdown();
+            syncHeroPreview();
+            initQRCode();
+
+            if (videoSlots[0].videoUrl) {
+                selectVideoSlot(0);
+            }
+        });
+
+        // ==================== KELOLA STATE & PENYIMPANAN GALERI FOTO ====================
+        function loadGalleryState() {
+            try {
+                const savedRaw = localStorage.getItem(GALLERY_STORAGE_KEY);
+                if (savedRaw) {
+                    const parsed = JSON.parse(savedRaw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        galleryItems = parsed;
+                        updateStorageBadge(true, `Tersimpan di Browser (${galleryItems.length} Foto)`);
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal membaca localStorage galeri:', err);
+            }
+            galleryItems = JSON.parse(JSON.stringify(defaultGalleryItems));
+            updateStorageBadge(false, 'Mode Bawaan • Siap Diperbarui');
+        }
+
+        function saveGalleryState(customMessage) {
+            try {
+                localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems));
+                updateStorageBadge(true, customMessage || `Tersimpan Otomatis (${galleryItems.length} Foto)`);
+            } catch (err) {
+                console.error('Gagal menyimpan ke localStorage (kemungkinan kuota penuh):', err);
+                updateStorageBadge(false, 'Peringatan: Kapasitas Browser Penuh');
+                showToast('Ukuran foto melebihi batas penyimpanan browser. Coba hapus beberapa foto atau gunakan resolusi lebih kecil.', 'fa-triangle-exclamation');
+            }
+        }
+
+        function updateStorageBadge(isCustomSaved, labelText) {
+            const badge = document.getElementById('storage-status-badge');
+            const textEl = document.getElementById('storage-status-text');
+            if (!badge || !textEl) return;
+
+            textEl.textContent = labelText;
+            if (isCustomSaved) {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+            } else {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+            }
+        }
+
+        // Kompresi ringan gambar via Canvas agar aman di localStorage & cepat dimuat
+        function processImageFileToDataURL(file, maxWidth = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+                    img.onload = () => {
+                        let targetW = img.width;
+                        let targetH = img.height;
+
+                        if (targetW > maxWidth) {
+                            targetH = Math.round((targetH * maxWidth) / targetW);
+                            targetW = maxWidth;
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                        // Gunakan JPEG untuk kompresi efisien jika bukan PNG transparan kecil
+                        const mimeType = (file.type === 'image/png' && file.size < 450000) ? 'image/png' : 'image/jpeg';
+                        const resultUrl = canvas.toDataURL(mimeType, quality);
+                        resolve(resultUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Render ulang grid galeri beserta tombol aksi Ganti Foto, Edit Info, dan Hapus
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const countAllEl = document.getElementById('count-all');
+            if (!grid) return;
+
+            if (countAllEl) {
+                countAllEl.textContent = galleryItems.length;
+            }
+
+            grid.innerHTML = galleryItems.map((item, index) => {
+                const spanClass = (index === 0 && galleryItems.length >= 4) ? 'lg:col-span-2' : '';
+                const imgHeightClass = (index === 0 && galleryItems.length >= 4) ? 'h-64 sm:h-80' : 'h-64';
+                const safeTitle = escapeHtml(item.title);
+                const safeBadge = escapeHtml(item.badge || `${String(index + 1).padStart(2, '0')} / 3D VIEW`);
+                const safeDesc = escapeHtml(item.desc || 'Dokumentasi visual model 3D proyek Pembangunan Jembatan Desa Kapul.');
+                const safeCategory = escapeHtml(item.category || 'struktur');
+                const safeMetaLabel = escapeHtml(item.metaLabel || getCategoryLabel(item.category));
+                const safeMetaIcon = escapeHtml(item.metaIcon || 'fa-cube text-skySteel');
+
+                return `
+                <div class="gallery-card ${spanClass} bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col print-break-inside" data-category="${safeCategory}">
+                    <div class="relative overflow-hidden bg-slate-900 cursor-pointer ${imgHeightClass}" onclick="openLightbox(${index})">
+                        <img src="${item.src}" 
+                             alt="${safeTitle}" 
+                             onerror="this.src='https://placehold.co/800x500/0f172a/eab308?text=${encodeURIComponent(item.title)}'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slateDark/90 backdrop-blur-sm text-safetyYellow font-mono text-xs font-bold border border-slate-700">
+                                ${safeBadge}
+                            </span>
+                        </div>
+                        <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 text-slateDark text-xs font-semibold shadow-md opacity-95 group-hover:bg-safetyYellow transition-colors flex items-center cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i> Perbesar
+                        </button>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slateDark group-hover:text-skySteel transition-colors">
+                                ${safeTitle}
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                ${safeDesc}
+                            </p>
+                        </div>
+
+                        <!-- Baris Kontrol Ganti Foto, Edit Info & Hapus di Setiap Kartu -->
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-mono text-slate-400">
+                                <i class="fa-solid ${safeMetaIcon} mr-1.5"></i>${safeMetaLabel}
+                            </span>
+
+                            <div class="flex items-center gap-1.5 no-print">
+                                <button type="button" onclick="triggerCardPhotoReplace(${index})" title="Ganti foto pada kartu ini" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-skySteel text-skySteel hover:text-white text-xs font-semibold transition-colors cursor-pointer inline-flex items-center">
+                                    <i class="fa-solid fa-camera mr-1"></i>Ganti Foto
+                                </button>
+                                <button type="button" onclick="openEditPhotoModal(${index})" title="Ubah judul, kategori, atau keterangan" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center">
+                                    <i class="fa-solid fa-pen mr-1"></i>Edit
+                                </button>
+                                ${galleryItems.length > 1 ? `
+                                <button type="button" onclick="deletePhotoItem(${index})" title="Hapus kartu foto ini" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            filterGallery(activeFilterCategory);
+            syncQuickReplaceDropdown();
+            syncHeroPreview();
+        }
+
+        function syncQuickReplaceDropdown() {
+            const select = document.getElementById('quick-replace-slot');
+            if (!select) return;
+            const prevValue = select.value;
+            select.innerHTML = galleryItems.map((item, idx) => {
+                const label = `${String(idx + 1).padStart(2, '0')} — ${item.title}`;
+                return `<option value="${idx}">${escapeHtml(label)}</option>`;
+            }).join('');
+            if (prevValue !== '' && Number(prevValue) < galleryItems.length) {
+                select.value = prevValue;
+            }
+        }
+
+        function syncHeroPreview() {
+            const heroImg = document.getElementById('hero-preview-img');
+            const heroBadge = document.getElementById('hero-preview-badge');
+            const heroTitle = document.getElementById('hero-preview-title');
+            if (!heroImg || galleryItems.length === 0) return;
+
+            const targetItem = galleryItems[1] || galleryItems[0];
+            heroImg.src = targetItem.src;
+            heroImg.alt = targetItem.title;
+            if (heroBadge) heroBadge.textContent = targetItem.badge || '3D MODEL VIEW';
+            if (heroTitle) heroTitle.textContent = targetItem.title;
+        }
+
+        // Unggah banyak foto sekaligus (Bulk Upload / Drag-and-Drop)
+        async function handleBulkPhotoUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+            await ingestMultiplePhotos(files);
+            event.target.value = '';
+        }
+
+        function handleDropzoneDragOver(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('photo-dropzone')?.classList.add('dropzone-active');
+        }
+
+        function handleDropzoneDragLeave(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('photo-dropzone')?.classList.remove('dropzone-active');
+        }
+
+        async function handleDropzoneDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('photo-dropzone')?.classList.remove('dropzone-active');
+
+            const files = Array.from(event.dataTransfer?.files || []).filter(f => f.type.startsWith('image/'));
+            if (files.length === 0) {
+                showToast('Pilih file gambar berformat JPG, PNG, atau WebP.', 'fa-triangle-exclamation');
+                return;
+            }
+            await ingestMultiplePhotos(files);
+        }
+
+        async function ingestMultiplePhotos(files) {
+            showToast(`Memproses ${files.length} foto model 3D...`, 'fa-spinner');
+
+            let addedCount = 0;
+            for (const file of files) {
+                try {
+                    const dataUrl = await processImageFileToDataURL(file);
+                    const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+                    const nextNum = String(galleryItems.length + 1).padStart(2, '0');
+
+                    galleryItems.push({
+                        src: dataUrl,
+                        badge: `${nextNum} / 3D RENDER`,
+                        category: 'struktur',
+                        featuredSpan: false,
+                        metaLabel: 'Uploaded 3D View',
+                        metaIcon: 'fa-cube text-skySteel',
+                        title: cleanName || `Dokumentasi Model 3D ${nextNum}`,
+                        desc: 'Foto hasil pemodelan 3D proyek Pembangunan Jembatan Desa Kapul, Kec. Halong, Kab. Balangan.'
+                    });
+                    addedCount++;
+                } catch (err) {
+                    console.error('Error memproses file:', file.name, err);
+                }
+            }
+
+            if (addedCount > 0) {
+                renderGallery();
+                saveGalleryState();
+                showToast(`${addedCount} foto model 3D berhasil ditambahkan ke galeri!`);
+            }
+        }
+
+        // Ganti foto pada satu slot/kartu tertentu
+        function triggerSingleSlotReplaceFromDropdown() {
+            const select = document.getElementById('quick-replace-slot');
+            targetSingleSlotIndex = Number(select?.value || 0);
+            document.getElementById('single-slot-file-input')?.click();
+        }
+
+        function triggerCardPhotoReplace(index) {
+            targetSingleSlotIndex = index;
+            document.getElementById('single-slot-file-input')?.click();
+        }
+
+        async function handleSingleSlotFileSelected(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            try {
+                const dataUrl = await processImageFileToDataURL(file);
+                if (galleryItems[targetSingleSlotIndex]) {
+                    galleryItems[targetSingleSlotIndex].src = dataUrl;
+                    renderGallery();
+                    saveGalleryState();
+                    showToast(`Foto "${galleryItems[targetSingleSlotIndex].title}" berhasil diganti!`);
+                }
+            } catch (err) {
+                showToast('Gagal memuat foto yang dipilih.', 'fa-circle-xmark');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        // Modal Tambah / Edit Foto & Keterangan
+        function openAddPhotoModal() {
+            document.getElementById('edit-photo-index').value = '-1';
+            document.getElementById('edit-photo-dataurl').value = '';
+            document.getElementById('photo-modal-title').textContent = 'Tambah Foto Model 3D Baru';
+            document.getElementById('modal-file-required-note').textContent = '(Wajib dipilih)';
+            document.getElementById('modal-photo-title').value = '';
+            document.getElementById('modal-photo-category').value = 'struktur';
+            document.getElementById('modal-photo-badge').value = `${String(galleryItems.length + 1).padStart(2, '0')} / 3D VIEW`;
+            document.getElementById('modal-photo-desc').value = '';
+            document.getElementById('modal-selected-filename').textContent = 'Belum ada file dipilih';
+            document.getElementById('modal-photo-preview').src = 'https://placehold.co/320x200/0f172a/eab308?text=Pilih+Foto+3D';
+            document.getElementById('modal-photo-file').value = '';
+
+            document.getElementById('photo-editor-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openEditPhotoModal(index) {
+            const item = galleryItems[index];
+            if (!item) return;
+
+            document.getElementById('edit-photo-index').value = String(index);
+            document.getElementById('edit-photo-dataurl').value = item.src;
+            document.getElementById('photo-modal-title').textContent = 'Edit Foto & Keterangan Model 3D';
+            document.getElementById('modal-file-required-note').textContent = '(Opsional jika tidak ingin mengganti gambar)';
+            document.getElementById('modal-photo-title').value = item.title || '';
+            document.getElementById('modal-photo-category').value = item.category || 'struktur';
+            document.getElementById('modal-photo-badge').value = item.badge || '';
+            document.getElementById('modal-photo-desc').value = item.desc || '';
+            document.getElementById('modal-selected-filename').textContent = 'Menggunakan gambar saat ini (klik untuk ganti)';
+            document.getElementById('modal-photo-preview').src = item.src;
+            document.getElementById('modal-photo-file').value = '';
+
+            document.getElementById('photo-editor-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhotoEditorModal() {
+            document.getElementById('photo-editor-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        async function handleModalFileChange(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const dataUrl = await processImageFileToDataURL(file);
+                document.getElementById('edit-photo-dataurl').value = dataUrl;
+                document.getElementById('modal-photo-preview').src = dataUrl;
+                document.getElementById('modal-selected-filename').textContent = file.name;
+            } catch (err) {
+                showToast('File gambar tidak dapat diproses.', 'fa-circle-xmark');
+            }
+        }
+
+        function savePhotoEditorForm(event) {
+            event.preventDefault();
+            const index = Number(document.getElementById('edit-photo-index').value);
+            const dataUrl = document.getElementById('edit-photo-dataurl').value;
+            const title = document.getElementById('modal-photo-title').value.trim();
+            const category = document.getElementById('modal-photo-category').value;
+            const badge = document.getElementById('modal-photo-badge').value.trim() || '3D VIEW';
+            const desc = document.getElementById('modal-photo-desc').value.trim();
+
+            if (!title) {
+                showToast('Judul foto wajib diisi.', 'fa-triangle-exclamation');
+                return;
+            }
+
+            if (index === -1 && !dataUrl) {
+                showToast('Silakan pilih file foto model 3D terlebih dahulu.', 'fa-triangle-exclamation');
+                return;
+            }
+
+            if (index === -1) {
+                galleryItems.push({
+                    src: dataUrl,
+                    badge,
+                    category,
+                    featuredSpan: false,
+                    metaLabel: getCategoryLabel(category),
+                    metaIcon: 'fa-cube text-skySteel',
+                    title,
+                    desc: desc || 'Dokumentasi visual model 3D proyek Pembangunan Jembatan Desa Kapul.'
+                });
+                showToast('Kartu foto model 3D baru berhasil ditambahkan!');
+            } else if (galleryItems[index]) {
+                galleryItems[index] = {
+                    ...galleryItems[index],
+                    src: dataUrl || galleryItems[index].src,
+                    badge,
+                    category,
+                    metaLabel: getCategoryLabel(category),
+                    title,
+                    desc
+                };
+                showToast('Perubahan foto & keterangan berhasil disimpan!');
+            }
+
+            closePhotoEditorModal();
+            renderGallery();
+            saveGalleryState();
+        }
+
+        function deletePhotoItem(index) {
+            if (galleryItems.length <= 1) {
+                showToast('Minimal harus ada 1 foto di dalam galeri.', 'fa-triangle-exclamation');
+                return;
+            }
+            const removed = galleryItems[index];
+            galleryItems.splice(index, 1);
+            renderGallery();
+            saveGalleryState();
+            showToast(`Foto "${removed?.title || 'terpilih'}" dihapus dari galeri.`);
+        }
+
+        function resetGalleryToDefault() {
+            localStorage.removeItem(GALLERY_STORAGE_KEY);
+            galleryItems = JSON.parse(JSON.stringify(defaultGalleryItems));
+            renderGallery();
+            updateStorageBadge(false, 'Mode Bawaan • Dipulihkan');
+            showToast('Galeri foto dikembalikan ke susunan bawaan.');
+        }
+
+        function getCategoryLabel(cat) {
+            if (!cat) return '3D Model View';
+            if (cat.includes('kawasan')) return 'Kawasan & Struktur';
+            if (cat.includes('tampak')) return 'Tampak & Elevasi';
+            return 'Detail Struktur';
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==================== FUNGSI KONTROL SPACE VIDEO 3D ====================
+        function selectVideoSlot(index) {
+            activeVideoSlotIndex = index;
+            const slot = videoSlots[index];
+
+            // Perbarui tampilan tombol daftar segmen
+            const slotBtns = document.querySelectorAll('.video-slot-btn');
+            slotBtns.forEach((btn, idx) => {
+                const badge = btn.querySelector('div');
+                const titleEl = btn.querySelector('p:first-child');
+                if (idx === index) {
+                    btn.className = 'video-slot-btn w-full text-left p-3 rounded-xl bg-slate-800 border border-safetyYellow/70 transition-all flex items-start space-x-3 cursor-pointer';
+                    badge.className = 'w-8 h-8 rounded-lg bg-safetyYellow text-slateDark font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                    titleEl.className = 'text-xs sm:text-sm font-bold text-white';
+                } else {
+                    btn.className = 'video-slot-btn w-full text-left p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 transition-all flex items-start space-x-3 cursor-pointer';
+                    badge.className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                    titleEl.className = 'text-xs sm:text-sm font-bold text-slate-200';
+                }
+            });
+
+            // Perbarui teks placeholder
+            document.getElementById('active-video-tag').textContent = slot.tag;
+            document.getElementById('active-video-title').textContent = slot.title;
+            document.getElementById('active-video-desc').textContent = slot.desc;
+
+            // Jika slot sudah memiliki URL video permanen, langsung tampilkan
+            if (slot.videoUrl && slot.videoUrl.trim() !== '') {
+                applyVideoSource(slot.videoUrl.trim());
+            } else {
+                resetVideoPlaceholder(false);
+            }
+        }
+
+        function toggleEmbedInputBox() {
+            const box = document.getElementById('embed-input-box');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('video-embed-url').focus();
+            }
+        }
+
+        function handleLocalVideoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const objectUrl = URL.createObjectURL(file);
+            const html5Player = document.getElementById('html5-video-player');
+            const iframePlayer = document.getElementById('iframe-video-player');
+            const placeholderView = document.getElementById('video-placeholder-view');
+
+            iframePlayer.classList.add('hidden');
+            iframePlayer.src = '';
+            placeholderView.classList.add('hidden');
+
+            html5Player.src = objectUrl;
+            html5Player.classList.remove('hidden');
+            html5Player.play().catch(() => {});
+
+            document.getElementById('reset-video-btn').classList.remove('hidden');
+            document.getElementById('reset-video-btn').classList.add('inline-flex');
+            
+            const statusInd = document.getElementById('video-status-indicator');
+            statusInd.className = 'text-emerald-400';
+            statusInd.innerHTML = `<i class="fa-solid fa-circle-play mr-1"></i>MEMUTAR FILE LOKAL: ${file.name.toUpperCase()}`;
+
+            showToast(`Memutar pratinjau video: ${file.name}`);
+        }
+
+        function loadEmbedVideo() {
+            const rawUrl = document.getElementById('video-embed-url').value.trim();
+            if (!rawUrl) {
+                showToast('Masukkan tautan YouTube atau Google Drive terlebih dahulu.', 'fa-triangle-exclamation');
+                return;
+            }
+            applyVideoSource(rawUrl);
+        }
+
+        function applyVideoSource(url) {
+            const html5Player = document.getElementById('html5-video-player');
+            const iframePlayer = document.getElementById('iframe-video-player');
+            const placeholderView = document.getElementById('video-placeholder-view');
+            const statusInd = document.getElementById('video-status-indicator');
+
+            // Cek apakah file video langsung (.mp4, .webm, .ogg)
+            if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+                iframePlayer.classList.add('hidden');
+                iframePlayer.src = '';
+                placeholderView.classList.add('hidden');
+
+                html5Player.src = url;
+                html5Player.classList.remove('hidden');
+                statusInd.className = 'text-emerald-400';
+                statusInd.innerHTML = '<i class="fa-solid fa-circle-play mr-1"></i>VIDEO AKTIF (DIRECT MP4)';
+            } else {
+                // Konversi URL YouTube atau Google Drive menjadi Embed URL
+                let embedUrl = url;
+                const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+                if (ytMatch && ytMatch[1]) {
+                    embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+                } else if (url.includes('drive.google.com/file/d/')) {
+                    embedUrl = url.replace(/\/view.*$/, '/preview');
+                }
+
+                html5Player.pause();
+                html5Player.classList.add('hidden');
+                html5Player.src = '';
+                placeholderView.classList.add('hidden');
+
+                iframePlayer.src = embedUrl;
+                iframePlayer.classList.remove('hidden');
+                statusInd.className = 'text-emerald-400';
+                statusInd.innerHTML = '<i class="fa-solid fa-circle-play mr-1"></i>VIDEO EMBED AKTIF';
+            }
+
+            document.getElementById('reset-video-btn').classList.remove('hidden');
+            document.getElementById('reset-video-btn').classList.add('inline-flex');
+            showToast('Video berhasil dimuat ke dalam ruang presentasi!');
+        }
+
+        function resetVideoPlaceholder(notify = true) {
+            const html5Player = document.getElementById('html5-video-player');
+            const iframePlayer = document.getElementById('iframe-video-player');
+            const placeholderView = document.getElementById('video-placeholder-view');
+            const statusInd = document.getElementById('video-status-indicator');
+
+            html5Player.pause();
+            html5Player.classList.add('hidden');
+            html5Player.src = '';
+
+            iframePlayer.classList.add('hidden');
+            iframePlayer.src = '';
+
+            placeholderView.classList.remove('hidden');
+            document.getElementById('reset-video-btn').classList.add('hidden');
+            document.getElementById('reset-video-btn').classList.remove('inline-flex');
+
+            statusInd.className = 'text-amber-400';
+            statusInd.innerHTML = '<i class="fa-solid fa-clock mr-1"></i>MENUNGGU FILE VIDEO';
+
+            if (notify) {
+                showToast('Tampilan dikembalikan ke slot placeholder video.');
+            }
+        }
+
+        // 1. Fungsi Inisialisasi & Pembuatan QR Code Dinamis
+        function initQRCode() {
+            const urlInput = document.getElementById('portfolio-url-input');
+            // Gunakan URL halaman saat ini (atau fallback profesional jika dibuka dari blob/file lokal)
+            let currentUrl = window.location.href;
+            if (currentUrl.startsWith('blob:') || currentUrl === 'about:srcdoc') {
+                currentUrl = 'https://portofolio-jembatan-desakapul.id/ahmad-maulidi';
+            }
+            urlInput.value = currentUrl;
+            generateQR(currentUrl);
+        }
+
+        function generateQR(textUrl) {
+            const container = document.getElementById('qrcode-container');
+            container.innerHTML = ''; // Bersihkan QR lama
+            try {
+                qrCodeInstance = new QRCode(container, {
+                    text: textUrl,
+                    width: 176,
+                    height: 176,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                console.error('Gagal membuat QR Code:', err);
+            }
+        }
+
+        function regenerateQRFromInput() {
+            const urlInput = document.getElementById('portfolio-url-input');
+            const val = urlInput.value.trim();
+            if (!val) {
+                showToast('Masukkan tautan URL terlebih dahulu.', 'fa-triangle-exclamation');
+                return;
+            }
+            generateQR(val);
+            showToast('QR Code berhasil diperbarui sesuai tautan!');
+        }
+
+        // 2. Fungsi Unduh QR Code sebagai PNG (dengan bingkai putih & label agar rapi di CV)
+        function downloadQRCode() {
+            const qrCanvas = document.querySelector('#qrcode-container canvas');
+            const qrImg = document.querySelector('#qrcode-container img');
+            
+            // Buat canvas baru dengan padding & label teks proyek agar siap cetak di CV
+            const exportCanvas = document.createElement('canvas');
+            const ctx = exportCanvas.getContext('2d');
+            exportCanvas.width = 240;
+            exportCanvas.height = 275;
+
+            // Latar belakang putih bersih
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+            // Garis tepi halus
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(4, 4, exportCanvas.width - 8, exportCanvas.height - 8);
+
+            // Gambar QR ke tengah
+            const source = qrCanvas || qrImg;
+            if (source) {
+                ctx.drawImage(source, 32, 20, 176, 176);
+            }
+
+            // Label Teks di bawah QR Code
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('3D MODEL JEMBATAN DESA KAPUL', exportCanvas.width / 2, 222);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '10px sans-serif';
+            ctx.fillText('Ahmad Maulidi Noor Rahman', exportCanvas.width / 2, 240);
+            ctx.fillText('Scan untuk Portofolio 3D', exportCanvas.width / 2, 255);
+
+            // Trigger download PNG
+            const link = document.createElement('a');
+            link.download = 'QR_Portofolio_Jembatan_Desa_Kapul.png';
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('QR Code PNG siap tempel CV berhasil diunduh!');
+        }
+
+        // 3. Fungsi Salin Tautan Portofolio (menggunakan execCommand sesuai standar iFrame)
+        function copyPortfolioLink() {
+            const urlInput = document.getElementById('portfolio-url-input');
+            urlInput.select();
+            urlInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Tautan portofolio berhasil disalin ke clipboard!');
+            } catch (err) {
+                showToast('Gagal menyalin tautan.', 'fa-circle-xmark');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        // 4. Filter Kategori Galeri 3D
+        function filterGallery(category) {
+            activeFilterCategory = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-slateDark', 'text-white');
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                } else {
+                    btn.classList.remove('bg-slateDark', 'text-white');
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                }
+            });
+
+            const cards = document.querySelectorAll('.gallery-card');
+            cards.forEach(card => {
+                const cats = card.dataset.category || '';
+                if (category === 'all' || cats.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 5. Lightbox Modal Inspeksi Gambar
+        function openLightbox(index) {
+            currentSlide = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightboxSlide(step) {
+            currentSlide = (currentSlide + step + galleryItems.length) % galleryItems.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = galleryItems[currentSlide];
+            if (!item) return;
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.src = item.src;
+            imgEl.onerror = function() {
+                this.src = `https://placehold.co/1000x600/0f172a/eab308?text=${encodeURIComponent(item.title)}`;
+            };
+            document.getElementById('lightbox-badge').textContent = item.badge || `${currentSlide + 1} / ${galleryItems.length}`;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+        }
+
+        // Navigasi Keyboard untuk Lightbox & Modal Editor (Esc, Panah Kiri/Kanan)
+        document.addEventListener('keydown', (e) => {
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const editorModal = document.getElementById('photo-editor-modal');
+
+            if (editorModal && !editorModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closePhotoEditorModal();
+                return;
+            }
+
+            if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeLightboxSlide(-1);
+                if (e.key === 'ArrowRight') changeLightboxSlide(1);
+            }
+        });
+
+        // 6. Notifikasi Toast Halus
+        let toastTimeout;
+        function showToast(message, iconClass = 'fa-circle-check') {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.className = `fa-solid ${iconClass} text-safetyYellow text-lg`;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
